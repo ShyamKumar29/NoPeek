@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NoPeek: find the camera that's watching you</title>
+<meta name="description" content="A ₹400 sensor and an AI agent that find the hidden camera filming you, prove it with evidence that can't be edited, and get you to the police.">
+<meta name="theme-color" content="#F5F2EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23D7FF3B'/%3E%3Cpath d='M10 33c6-10 14-15 22-15s16 5 22 15c-6 10-14 15-22 15s-16-5-22-15z' fill='%23fff' stroke='%23141414' stroke-width='4'/%3E%3Ccircle cx='32' cy='33' r='7' fill='%23141414'/%3E%3Cpath d='M14 50L50 16' stroke='%23FF5C39' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ───────── NAV ───────── -->
+<header class="nav">
+  <a class="logo" href="#top" aria-label="NoPeek home">
+    <svg class="logo-eye" viewBox="0 0 64 40" aria-hidden="true">
+      <path class="eye-white" d="M3 20C11 8 21 3 32 3s21 5 29 17C53 32 43 37 32 37S11 32 3 20z"/>
+      <g class="eye-pupil"><circle cx="32" cy="20" r="9"/><circle cx="35" cy="17" r="2.6" fill="#fff"/></g>
+      <path class="eye-lid" d="M3 20C11 8 21 3 32 3s21 5 29 17C53 32 43 37 32 37S11 32 3 20z"/>
+      <path class="eye-slash" d="M8 37L56 3"/>
+    </svg>
+    <span>nopeek</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#try">try it</a>
+    <a href="#how">how it works</a>
+    <a href="#coverage">what we catch</a>
+    <a href="#guard">hostel mode</a>
+  </nav>
+  <a class="btn btn-lime btn-sm magnetic" href="#try">scan a room <span aria-hidden="true">→</span></a>
+</header>
+
+<main id="top">
+
+<!-- ───────── HERO ───────── -->
+<section class="hero">
+  <div class="hero-copy">
+    <div class="chips reveal">
+      <span class="chip chip-ink">K! Hacks 4.0</span>
+      <span class="chip">women empowerment × agentic ai</span>
+    </div>
+    <h1 class="reveal">find the camera<br>that's <span class="hl">watching<svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C60 4 120 18 180 9s90 4 114 1"/></svg></span> you.</h1>
+    <p class="lede reveal">A ₹400 sensor and an AI agent that find the hidden camera filming you, prove it with evidence that can't be edited, and get you to the police. <b>Not the warden who may have planted it.</b></p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-ink magnetic" href="#try">try the prototype <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#how">how does it know?</a>
+    </div>
+    <dl class="stats reveal">
+      <div><dt><span data-count="59">0</span>%</dt><dd>of the time, the typical detector failed in a UCL study of 19 devices</dd></div>
+      <div><dt><span data-count="6000">0</span>+</dt><dd>women lived in the Hosur hostel where a bathroom camera was found (Nov 2025)</dd></div>
+      <div><dt>₹<span data-count="400">0</span></dt><dd>for the ESP32 radio that does what your phone can't</dd></div>
+    </dl>
+  </div>
+
+  <div class="hero-art reveal" aria-label="Illustration: a radar scan of a room finds one device reacting to you">
+    <div class="radar">
+      <div class="radar-grid"></div>
+      <div class="radar-sweep"></div>
+      <div class="radar-you"><span>you</span></div>
+      <div class="blip" style="--x:22%;--y:28%;--d:0.55s"><i></i><span>router</span></div>
+      <div class="blip" style="--x:76%;--y:24%;--d:1.4s"><i></i><span>laptop · uploading</span></div>
+      <div class="blip" style="--x:14%;--y:47%;--d:3.1s"><i></i><span>roommate's phone</span></div>
+      <div class="blip blip-cam" style="--x:80%;--y:60%;--d:2.3s"><i></i><span>reacting to you ↯</span></div>
+      <svg class="radar-wave" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+        <path class="w-stim" d="M0 50 H40 V14 H95 V50 H150 V14 H185 V50 H240 V14 H300"/>
+        <path class="w-traffic" d="M0 48 L50 47 L58 18 L70 22 L80 15 L100 20 L108 46 L160 48 L166 17 L178 20 L192 16 L196 45 L246 47 L252 19 L264 15 L280 21 L300 18"/>
+      </svg>
+      <div class="radar-legend"><span class="lg lg-stim">your random pattern</span><span class="lg lg-traf">that device's traffic</span></div>
+    </div>
+    <div class="sticker s1" data-drag>listen-only.<br><small>never transmits</small></div>
+    <div class="sticker s2" data-drag>signed<br>evidence ✓</div>
+    <div class="sticker s3" data-drag>alerts go to<br><b>people you pick</b></div>
+    <p class="drag-hint" aria-hidden="true">psst, the stickers move</p>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>we don't look for traffic</span><b>✺</b><span>we look for traffic that reacts to you</span><b>✺</b><span>no rooted phone</span><b>✺</b><span>lens scan for offline cams</span><b>✺</b><span>hash-chained + signed</span><b>✺</b><span>complaint drafted in seconds</span><b>✺</b>
+    <span>we don't look for traffic</span><b>✺</b><span>we look for traffic that reacts to you</span><b>✺</b><span>no rooted phone</span><b>✺</b><span>lens scan for offline cams</span><b>✺</b><span>hash-chained + signed</span><b>✺</b><span>complaint drafted in seconds</span><b>✺</b>
+  </div>
+</div>
+
+<!-- ───────── DEMO ───────── -->
+<section class="demo" id="try">
+  <div class="section-head reveal">
+    <span class="kicker">01 · the prototype</span>
+    <h2>go on, scan the room.</h2>
+    <p>This runs the real detection math (random challenge, lag search, significance test, hash chain, signature) on a <b>simulated ESP32 feed</b>. On hackathon day the same pipeline reads the real sensor.</p>
+  </div>
+
+  <div class="demo-grid">
+    <!-- PHONE -->
+    <div class="phone-wrap reveal">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="screen" id="app">
+          <div class="statusbar"><span id="clock">9:41</span><span class="sb-right"><i class="sig"></i><i class="bat"></i></span></div>
+          <div class="flash-layer" id="flashLayer"></div>
+
+          <!-- HOME -->
+          <section class="scr on" data-scr="home">
+            <div class="app-top">
+              <div class="app-brand">nopeek</div>
+              <div class="pill pill-live"><i></i><span id="sensorLabel">sensor · demo feed</span></div>
+            </div>
+            <div class="home-hero">
+              <p class="eyebrow">new room? check it.</p>
+              <h3>is anything<br>watching<br>you?</h3>
+            </div>
+            <button class="big-scan" id="startScan" aria-label="Start room check">
+              <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+              <span class="big-scan-core"><b>check<br>this room</b><small>~50 sec</small></span>
+            </button>
+            <div class="home-steps">
+              <div><b>1</b><span>wave when told</span></div>
+              <div><b>2</b><span>phone flashes</span></div>
+              <div><b>3</b><span>we find what reacted</span></div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="autopilot" checked>
+              <span class="tg"></span>
+              <span class="tg-label">autopilot <small>we'll wave for you. turn off to wave yourself (shake phone / wiggle cursor)</small></span>
+            </label>
+          </section>
+
+          <!-- SELF CHECK -->
+          <section class="scr" data-scr="self">
+            <div class="center-stack">
+              <div class="pulse-phone"><span></span><span></span><span></span></div>
+              <h4>finding your phone first</h4>
+              <p class="muted">sending a known on/off burst so we can ignore you in the results.</p>
+              <div class="mini-bar"><i id="selfProg"></i></div>
+            </div>
+          </section>
+
+          <!-- TEST -->
+          <section class="scr scr-dark" data-scr="test">
+            <div class="test-top">
+              <span class="pill pill-dark" id="roundLabel">round 1 / 2 · wave</span>
+              <span class="pill pill-dark mono" id="roundTime">20.0s</span>
+            </div>
+            <div class="stage">
+              <svg class="count-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" class="cr-bg"/>
+                <circle cx="60" cy="60" r="52" class="cr-fg" id="ringFg"/>
+              </svg>
+              <div class="stage-text">
+                <b id="cue">get ready</b>
+                <small id="cueSub">3</small>
+              </div>
+              <div class="hand" id="hand" aria-hidden="true"></div>
+            </div>
+            <div class="seg-track" id="segTrack"></div>
+            <p class="nudge" id="nudge"></p>
+            <div class="live-card">
+              <div class="live-head"><span>who's following you?</span><b id="leader">listening…</b></div>
+              <canvas id="liveChart" height="110"></canvas>
+              <div class="live-legend"><span class="lg lg-stim">you</span><span class="lg lg-traf">best match</span><span class="lg lg-other">everyone else</span></div>
+            </div>
+          </section>
+
+          <!-- RESULTS -->
+          <section class="scr" data-scr="results">
+            <div class="verdict" id="verdict"></div>
+            <h5 class="list-h">every device we heard <span class="muted" id="devCount"></span></h5>
+            <div class="dev-list" id="devList"></div>
+            <div class="sticky-cta" id="resultsCta"></div>
+          </section>
+
+          <!-- CALL CHECK -->
+          <section class="scr" data-scr="call">
+            <div class="agent-mini">
+              <div class="av">np</div>
+              <div class="bubble">
+                <p>Before we go hunting: <b>is anyone in this room on a video call</b> right now?</p>
+                <p class="muted">A phone on a video call can genuinely see you, so it reacts too. That's not a false alarm, but it's not a spy cam either.</p>
+              </div>
+            </div>
+            <div class="choice" id="callChoice">
+              <button class="btn btn-ghost btn-block" data-call="yes">yes, someone is</button>
+              <button class="btn btn-ink btn-block" data-call="no">no, nobody</button>
+            </div>
+            <div class="call-pause" id="callPause" hidden>
+              <div class="agent-mini">
+                <div class="av">np</div>
+                <div class="bubble"><p>Ask them to pause the call for a few seconds. I'll watch the suspect's traffic.</p></div>
+              </div>
+              <div class="pause-meter"><div class="pm-label"><span>suspect upload</span><b id="pmVal">-- kB/s</b></div><div class="pm-bar"><i id="pmBar"></i></div></div>
+              <button class="btn btn-ink btn-block" id="paused">they paused it</button>
+              <p class="call-result" id="callResult"></p>
+            </div>
+          </section>
+
+          <!-- FIND -->
+          <section class="scr" data-scr="find">
+            <div class="find-head">
+              <div><span class="eyebrow">hotter / colder</span><h4 id="heat">cold</h4></div>
+              <div class="dbm mono"><b id="dbm">-70</b><small>dBm</small></div>
+            </div>
+            <div class="thermo"><i id="thermo"></i></div>
+            <div class="room" id="room">
+              <svg viewBox="0 0 300 300" aria-hidden="true">
+                <rect x="4" y="4" width="292" height="292" rx="14" class="rm-wall"/>
+                <rect x="16" y="16" width="96" height="150" rx="10" class="rm-f"/><text x="64" y="96" class="rm-t">bed</text>
+                <rect x="200" y="16" width="84" height="44" rx="8" class="rm-f"/><text x="242" y="43" class="rm-t">desk</text>
+                <rect x="232" y="150" width="52" height="96" rx="8" class="rm-f"/><text x="258" y="200" class="rm-t rm-tv">shelf</text>
+                <rect x="16" y="230" width="70" height="56" rx="8" class="rm-f rm-bath"/><text x="51" y="262" class="rm-t">bath</text>
+                <path d="M130 296 v-14 M180 296 v-14" class="rm-door"/><text x="155" y="291" class="rm-t">door</text>
+              </svg>
+              <div class="trail" id="trail"></div>
+              <div class="me" id="me" role="slider" aria-label="Your position in the room. Drag to walk." tabindex="0"><span>you</span></div>
+            </div>
+            <p class="muted small" id="findTip">Drag <b>you</b> around the room. The sensor is locked on the suspect and reads its signal 10×/s.</p>
+            <button class="btn btn-lime btn-block" id="toLens" disabled>it's around here → scan for the lens</button>
+          </section>
+
+          <!-- LENS -->
+          <section class="scr scr-dark scr-lens" data-scr="lens">
+            <div class="lens-view" id="lensView">
+              <canvas id="lensCanvas"></canvas>
+              <video id="lensVideo" playsinline muted hidden></video>
+              <div class="lens-hud">
+                <span class="pill pill-dark" id="lensMode">demo scene · torch blinking 4×/s</span>
+                <button class="pill pill-dark pill-btn" id="lensSwitch">use my camera</button>
+              </div>
+              <p class="lens-tip" id="lensTip">sweep the light slowly, close up. a lens throws the flash straight back at you.</p>
+            </div>
+            <div class="sheet" id="lensSheet" hidden>
+              <b>glint found</b>
+              <p>small, round, and only there when the flash is on. That's how a lens behaves.</p>
+              <div class="row2">
+                <button class="btn btn-ghost-dark" id="lensNo">keep looking</button>
+                <button class="btn btn-lime" id="lensYes">confirm camera</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- AGENT -->
+          <section class="scr scr-agent" data-scr="agent">
+            <div class="agent-top">
+              <div class="av av-lg">np</div>
+              <div><b>NoPeek agent</b><small id="agentMode">offline templates · nothing sent without you</small></div>
+            </div>
+            <div class="chat" id="chat"></div>
+          </section>
+        </div>
+      </div>
+      <button class="restart" id="restart">↺ restart demo</button>
+    </div>
+
+    <!-- UNDER THE HOOD -->
+    <aside class="hood reveal">
+      <div class="hood-card explain" id="explain">
+        <span class="kicker" id="exKick">what's happening</span>
+        <h3 id="exTitle">the sensor is listening.</h3>
+        <p id="exBody">An ESP32 in promiscuous mode hears every WiFi frame on the channel. Content stays encrypted. We only read headers: who sent it, how many bytes, how loud.</p>
+      </div>
+      <div class="pipeline" id="pipeline">
+        <span data-p="ingest">ingest</span><span data-p="self">self-check</span><span data-p="stim">stimulus</span><span data-p="score">score</span><span data-p="find">locate</span><span data-p="lens">lens</span><span data-p="sign">sign</span>
+      </div>
+      <div class="hood-card hood-chart">
+        <div class="hc-head"><b>per-device upload</b><span class="mono muted">log bytes / 100 ms · ch 6</span></div>
+        <canvas id="hoodChart" height="170"></canvas>
+        <div class="hc-legend" id="hoodLegend"></div>
+      </div>
+      <div class="hood-card term">
+        <div class="term-head"><i></i><i></i><i></i><span class="mono">/dev/ttyUSB0 · 921600</span></div>
+        <pre id="term" class="mono" aria-live="off"></pre>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ───────── HOW ───────── -->
+<section class="how" id="how">
+  <div class="section-head reveal">
+    <span class="kicker">02 · how it knows</span>
+    <h2>we ask the room a question<br>only a camera <em>watching you</em> can answer.</h2>
+  </div>
+  <div class="layers">
+    <article class="layer reveal" style="--c:var(--lime)">
+      <span class="layer-n">layer 1</span>
+      <h3>wifi reaction test</h3>
+      <p>Video compression sends what <b>changed</b>. You wave on a random beat only your phone knows. The one device whose traffic jumps on that beat, 1–3 s late, every round, can see you.</p>
+      <div class="layer-viz viz-sync" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <ul class="ticks"><li>catches live WiFi cams + phones</li><li>no rooted phone, ESP32 does the sniffing</li></ul>
+    </article>
+    <article class="layer reveal" style="--c:var(--coral)">
+      <span class="layer-n">layer 2</span>
+      <h3>lens scan</h3>
+      <p>A camera that can film you has a lens pointed at you. Lenses bounce light straight back. Blink the flash, and a tiny bright dot that only shows up when it's on is a lens.</p>
+      <div class="layer-viz viz-lens" aria-hidden="true"><b></b></div>
+      <ul class="ticks"><li>catches SD-card + 4G cams too</li><li>the safety net for everything wifi can't see</li></ul>
+    </article>
+    <article class="layer reveal" style="--c:var(--lilac)">
+      <span class="layer-n">layer 3</span>
+      <h3>the agent</h3>
+      <p>Doesn't decide what's a camera (the math does). It handles what comes next: keeps you safe, signs the evidence, drafts the FIR, and alerts only the people you choose.</p>
+      <div class="layer-viz viz-chain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <ul class="ticks"><li>SHA-256 hash chain + Ed25519</li><li>never auto-alerts the warden</li></ul>
+    </article>
+  </div>
+
+  <div class="filters reveal">
+    <h3>six filters. one camera left standing.</h3>
+    <ol class="filter-list">
+      <li><b>split by MAC</b><span>50 phones become 50 separate rows</span></li>
+      <li><b>self-check</b><span>your phone tags itself and drops out</span></li>
+      <li><b>video shape</b><span>keyframe rhythm vs flat file uploads</span></li>
+      <li><b>random challenge ×2</b><span>only a watcher follows your beat</span></li>
+      <li><b>signal strength</b><span>loudest inside <i>your</i> room</span></li>
+      <li><b>lens scan</b><span>you physically find the glint</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────── COVERAGE ───────── -->
+<section class="coverage" id="coverage">
+  <div class="section-head reveal">
+    <span class="kicker">03 · honest coverage</span>
+    <h2>no detector is 100%.<br>we'll never say we are.</h2>
+  </div>
+  <div class="cov-table reveal" role="table" aria-label="Which camera types NoPeek catches">
+    <div class="cov-row cov-h" role="row"><span role="columnheader">camera type</span><span role="columnheader">wifi test</span><span role="columnheader">lens scan</span><span role="columnheader">caught?</span></div>
+    <div class="cov-row" role="row"><span role="cell">wifi spy cam streaming live</span><span class="y" role="cell">yes</span><span class="y" role="cell">yes</span><span role="cell"><b class="tag t-hi">high confidence</b></span></div>
+    <div class="cov-row" role="row"><span role="cell">phone streaming over wifi</span><span class="y" role="cell">yes</span><span class="y" role="cell">yes</span><span role="cell"><b class="tag t-hi">yes</b></span></div>
+    <div class="cov-row" role="row"><span role="cell">motion-triggered camera</span><span class="y" role="cell">easier</span><span class="y" role="cell">yes</span><span role="cell"><b class="tag t-hi">yes</b></span></div>
+    <div class="cov-row" role="row"><span role="cell">SD-card camera (offline)</span><span class="n" role="cell">no</span><span class="y" role="cell">yes</span><span role="cell"><b class="tag t-mid">usually</b></span></div>
+    <div class="cov-row" role="row"><span role="cell">phone on 4G / 5G data</span><span class="n" role="cell">no</span><span class="y" role="cell">yes</span><span role="cell"><b class="tag t-mid">usually</b></span></div>
+    <div class="cov-row" role="row"><span role="cell">5 GHz wifi cam</span><span class="m" role="cell">ESP32-C5</span><span class="y" role="cell">yes</span><span role="cell"><b class="tag t-hi">with the right chip</b></span></div>
+    <div class="cov-row" role="row"><span role="cell">saves + uploads every few min</span><span class="m" role="cell">weak hint</span><span class="y" role="cell">yes</span><span role="cell"><b class="tag t-mid">partly</b></span></div>
+    <div class="cov-row" role="row"><span role="cell">expert padding the stream</span><span class="n" role="cell">no</span><span class="y" role="cell">yes</span><span role="cell"><b class="tag t-lo">lens scan only</b></span></div>
+    <div class="cov-row" role="row"><span role="cell">wired camera</span><span class="n" role="cell">no</span><span class="y" role="cell">yes</span><span role="cell"><b class="tag t-lo">lens scan only</b></span></div>
+  </div>
+  <p class="foot-note reveal">The Hosur camera's footage was recovered <i>from the device</i>. Cameras like that may never stream. That's why the lens scan isn't optional.</p>
+</section>
+
+<!-- ───────── GUARD ───────── -->
+<section class="guard" id="guard">
+  <div class="guard-copy reveal">
+    <span class="kicker kicker-lime">04 · nopeek guard</span>
+    <h2>24/7 hostel mode.<br>the door is the trigger.</h2>
+    <p>Corridor nodes near each bathroom block + a ₹100 magnetic door sensor. No one has to wave. If a device's upload jumps <b>every time the bathroom door closes</b>, that's not a coincidence.</p>
+    <ul class="ticks ticks-dark">
+      <li>7-day baseline learns routers + approved CCTV</li>
+      <li>processes on the node, keeps only counts (DPDP Act 2023)</li>
+      <li>alerts a residents' safety committee. <b>warden visibility is optional</b></li>
+    </ul>
+  </div>
+  <div class="guard-demo reveal">
+    <div class="gd-head">
+      <span class="mono">block C · bathroom corridor</span>
+      <span class="pill pill-dark"><i class="dot-live"></i> watching</span>
+    </div>
+    <div class="gd-door">
+      <div class="door" id="door"><span class="knob"></span></div>
+      <div class="gd-chart" id="gdChart">
+        <div class="gd-col-labels"><span class="c1">a4:cf:…07</span><span class="c2">router</span><span class="c3">phone</span></div>
+        <div class="gd-bars" id="gdBars"></div>
+      </div>
+    </div>
+    <button class="btn btn-lime btn-block" id="doorBtn">close the bathroom door</button>
+    <div class="gd-alert" id="gdAlert" hidden>
+      <b>⚑ door-matched device</b>
+      <p>a4:cf:…:07 spiked on <span id="gdN">3</span>/3 door closes · loudest at node C2.<br>alert → residents' safety committee + nopeek ops. warden: hidden.</p>
+    </div>
+    <p class="gd-count mono" id="gdCount">door events: 0 · matches: 0</p>
+  </div>
+</section>
+
+<!-- ───────── WHY US ───────── -->
+<section class="why">
+  <div class="section-head reveal">
+    <span class="kicker">05 · why this, why us</span>
+    <h2>everything else beeps.<br>we bring receipts.</h2>
+  </div>
+  <div class="vs reveal">
+    <div class="vs-col vs-them">
+      <h4>what's out there</h4>
+      <p><b>play store "detector" apps</b> magnetometer guesswork, false alarms, miss phones</p>
+      <p><b>RF bug detectors</b> beep at every router and phone in a hostel</p>
+      <p><b>red-LED lens finders</b> manual, easy to miss, zero evidence</p>
+      <p><b>research systems</b> proven, but need rooted phones + a lab</p>
+    </div>
+    <div class="vs-col vs-us">
+      <h4>nopeek</h4>
+      <p><b>no root.</b> a ₹400 ESP32 does the sniffing</p>
+      <p><b>two independent methods</b> + an honest coverage table</p>
+      <p><b>proof, not beeps.</b> watch traffic follow your wave, live</p>
+      <p><b>what happens next.</b> signed evidence, FIR draft, safe alerts</p>
+    </div>
+  </div>
+  <p class="foot-note reveal">The method is published research (SnoopDog, Lumos, DeWiCam, SCamF). We cite it as validation, not as our invention. Our part: cheap no-root hardware, the lens-scan safety net, signed evidence, and an agent built for India's hostels.</p>
+</section>
+
+<!-- ───────── CTA ───────── -->
+<section class="final">
+  <h2 class="reveal">your room.<br>your call.<br><span class="hl-coral">no peeking.</span></h2>
+  <a class="btn btn-lime btn-lg magnetic reveal" href="#try">run the scan again ↑</a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <div class="logo logo-foot"><span>nopeek</span></div>
+      <p>Built for K! Hacks 4.0 · CEG Tech Forum, Anna University, Chennai.<br>Prototype for the idea round. Sensor data is simulated until the ESP32 is plugged in.</p>
+      <p class="muted">Emergency: <a href="tel:112">112</a> · Women helpline: <a href="tel:181">181</a></p>
+    </div>
+    <div>
+      <h5>sources</h5>
+      <ul>
+        <li><a href="https://www.ucl.ac.uk/news/2026/aug/spy-device-detectors-fail-users-most-reliant-them" target="_blank" rel="noopener">UCL / SOUPS: 19 detectors tested</a></li>
+        <li><a href="https://www.usenix.org/system/files/usenixsecurity23-ceccio.pdf" target="_blank" rel="noopener">Ceccio et al., USENIX Security 2023</a></li>
+        <li><a href="https://newsable.asianetnews.com/india/tamil-nadu-shocker-spy-camera-found-in-tata-electronics-women-hostel-bathroom-articleshow-e6y5goh" target="_blank" rel="noopener">Hosur hostel incident, Nov 2025</a></li>
+        <li><a href="https://www.devdiscourse.com/article/law-order/3820082-privacy-breach-hidden-camera-scandal-at-tiss-guwahati" target="_blank" rel="noopener">TISS Guwahati, Feb 2026</a></li>
+        <li>SnoopDog (USENIX Sec '21) · Lumos ('22) · DeWiCam (AsiaCCS '18) · SCamF (ACSAC '22)</li>
+      </ul>
+    </div>
+    <div>
+      <h5>ground rules</h5>
+      <ul>
+        <li>listen-only: never transmits, jams or disconnects</li>
+        <li>headers only, never content</li>
+        <li>nothing sent without your OK</li>
+        <li>legal sections are drafts, verify with police / a lawyer</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <h4 id="modalTitle"></h4>
+    <p id="modalBody"></p>
+    <div class="row2">
+      <button class="btn btn-ghost" id="modalNo">cancel</button>
+      <button class="btn btn-ink" id="modalYes">send</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/evidence.js"></script>
+<script src="js/lens.js"></script>
+<script src="js/app.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
