@@ -97,7 +97,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .blip i{display:block;width:12px;height:12px;margin:-6px;border-radius:50%;background:#8b8b8b;animation:ping 4s var(--d) infinite}
 .blip span{position:absolute;left:12px;top:-8px;white-space:nowrap;font:500 12px var(--f-m);color:#9a9a9a}
 .blip-cam i{background:var(--coral);animation-name:ping-cam}
-.blip-cam span{left:auto;right:14px;color:var(--coral);font-weight:600;animation:blink-txt 4s var(--d) infinite}
+.blip-l span{left:auto;right:14px}
+.blip-cam span{color:var(--coral);font-weight:600;animation:blink-txt 4s var(--d) infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(215,255,59,.8);background:var(--lime)}30%{background:#8b8b8b}100%{box-shadow:0 0 0 18px rgba(215,255,59,0);background:#8b8b8b}}
 @keyframes ping-cam{0%{box-shadow:0 0 0 0 rgba(255,92,57,.9);transform:scale(1.5)}25%{transform:scale(1)}100%{box-shadow:0 0 0 28px rgba(255,92,57,0)}}
 @keyframes blink-txt{0%,60%{opacity:1}80%,100%{opacity:.55}}
@@ -484,8 +485,8 @@ section{scroll-margin-top:90px}
 .logo-foot{font-size:30px}
 
 /* ───────── toast + modal ───────── */
-.toast{position:fixed;left:50%;bottom:24px;z-index:200;transform:translate(-50%,calc(100% + 40px));padding:12px 18px;border:var(--bw) solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font:600 14px var(--f-b);box-shadow:var(--sh);transition:transform .45s var(--ease);max-width:calc(100% - 32px);text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:200;transform:translate(-50%,calc(100% + 40px));padding:12px 18px;border:var(--bw) solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font:600 14px var(--f-b);box-shadow:var(--sh);transition:transform .45s var(--ease),visibility 0s .45s;visibility:hidden;max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
 .modal{position:fixed;inset:0;z-index:150;background:rgba(20,20,20,.5);display:grid;place-items:center;padding:16px;animation:fadein .2s}
 @keyframes fadein{from{opacity:0}}
 .modal-card{width:min(400px,100%);padding:24px;border:var(--bw) solid var(--ink);border-radius:24px;background:var(--card);box-shadow:var(--sh-lg);display:grid;gap:12px;animation:rise .35s var(--ease-o)}

@@ -9,12 +9,15 @@ Track: **Women Empowerment × Agentic AI** (with a real hardware component)
 > **This is a prototype, not the finished product.**
 > It was built for the idea-submission round to show how NoPeek works and how it feels to use. The detection math, lens scan and evidence signing are real code, but **the WiFi traffic is simulated**: no ESP32 sensor is connected yet, and no messages are actually sent. The full system (real ESP32 sniffer, laptop detection engine, live agent) will be built during the 24-hour hackathon. See [What's real and what's simulated](#whats-real-and-whats-simulated).
 
+![NoPeek landing page: "find the camera that's watching you", with a radar showing one device reacting to you](docs/screenshots/hero.png)
+
 ---
 
 ## Contents
 
 - [The problem](#the-problem)
 - [What NoPeek does](#what-nopeek-does)
+- [Screenshots](#screenshots)
 - [How detection works](#how-detection-works)
 - [Try the prototype](#try-the-prototype)
 - [What's real and what's simulated](#whats-real-and-whats-simulated)
@@ -61,6 +64,52 @@ Two products are planned:
 
 - **NoPeek Scan:** a pocket ESP32 sensor plus a phone web app. Check a room in about a minute.
 - **NoPeek Guard:** fixed corridor sensors plus bathroom-door sensors for 24/7 hostel monitoring.
+
+---
+
+## Screenshots
+
+> All screenshots are from this prototype running on **simulated sensor data**.
+
+### A scan in progress
+
+The phone (left) tells you when to wave. The panel (right) shows what's happening underneath: the current step, per-device upload from the sensor, and the raw serial log. The camera's line (coral) jumps during your "wave" windows (shaded); nothing else does.
+
+![Scan in progress: phone says "wave!", side panel shows per-device traffic and the ESP32 serial log](docs/screenshots/demo-scan.png)
+
+### The phone app, step by step
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/phone-home.png" width="250" alt="Home screen with a big 'check this room' button"><br><sub><b>1 · Start</b><br>one tap, about a minute</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/phone-test.png" width="250" alt="Wave round with countdown ring and live match chart"><br><sub><b>2 · Random challenge</b><br>wave on a beat only you know</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/phone-results.png" width="250" alt="Results: one device marked camera likely with match scores"><br><sub><b>3 · Results</b><br>scores, delay and odds for every device</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/phone-find.png" width="250" alt="Hotter/colder room map showing HOT near the shelf"><br><sub><b>4 · Hotter / colder</b><br>walk until the signal peaks</sub></td>
+    <td align="center"><img src="docs/screenshots/phone-lens.png" width="250" alt="Lens scan ringing the glint inside a phone charger"><br><sub><b>5 · Lens scan</b><br>the flash finds the lens glint</sub></td>
+    <td align="center"><img src="docs/screenshots/phone-agent.png" width="250" alt="Agent chat: safety first, then evidence"><br><sub><b>6 · The agent</b><br>safety first, then paperwork</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/phone-evidence.png" width="250" alt="Evidence pack hash chain broken after tampering"><br><sub><b>7 · Signed evidence</b><br>tamper with one record and the chain breaks</sub></td>
+    <td align="center"><img src="docs/screenshots/phone-complaint.png" width="250" alt="Police complaint draft filled in"><br><sub><b>8 · Complaint draft</b><br>ready to copy, check and file</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-hero.png" width="250" alt="Landing page on a phone"><br><sub><b>On a phone</b><br>the whole site is responsive</sub></td>
+  </tr>
+</table>
+
+### The rest of the site
+
+**How it knows:** three detection layers and the six filters that leave only the camera.
+
+![How it works section](docs/screenshots/how.png)
+
+**Honest coverage:** what we catch and what we don't.
+
+![Honest coverage table](docs/screenshots/coverage.png)
+
+**NoPeek Guard (hostel mode):** the bathroom door is the trigger. Close it three times and the device that spikes every time raises an alert.
+
+![Hostel mode demo with door-matched alert](docs/screenshots/guard.png)
 
 ---
 
@@ -180,6 +229,7 @@ Target system for the hackathon:
 ```
 .
 ├── index.html            # landing page + embedded phone app
+├── docs/screenshots/     # README images
 ├── css/style.css         # design system, layout, animations
 ├── js/
 │   ├── engine.js         # detection math + RoomSim (simulated ESP32 feed)

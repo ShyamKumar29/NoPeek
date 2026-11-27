@@ -124,7 +124,7 @@
     const pass = rounds.filter(r => r.r >= TH.r && r.p < TH.p);
     const lags = pass.map(r => r.lag);
     const lagOk = lags.length ? Math.max(...lags) - Math.min(...lags) <= TH.lagSpread : false;
-    if (pass.length >= 2 && lagOk) return { level: 'orange', label: 'camera likely', why: `followed both random patterns with a steady ${lags[0].toFixed(1)} s delay` };
+    if (pass.length >= 2 && lagOk) return { level: 'orange', label: 'camera likely', why: `followed ${pass.length} of ${rounds.length} random patterns with a steady ${lags[0].toFixed(1)} s delay` };
     if (vshape.score >= TH.video && rssi > TH.inRoomRssi) return { level: 'yellow', label: 'check this', why: 'looks like video but did not react to you. could be pointed away. lens-scan the room' };
     if (dev.kind === 'ap') return { level: 'grey', label: 'router', why: 'access point, mostly downlink' };
     if (vshape.cont > 0.6 && vshape.periodic < 0.3) return { level: 'grey', label: 'uploading', why: 'flat bulk upload, not video, ignored your pattern' };
